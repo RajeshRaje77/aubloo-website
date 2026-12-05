@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="referrer" content="no-referrer">
+<title>Get Aubloo</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/legal/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/legal/apple-touch-icon.png">
+<style>
+:root {
+  --ink: #4329AE; --text: #1c1a24; --muted: #56526b;
+  --bg: #fdfcff; --panel: #ffffff; --line: #e6e2f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #b9a8ff; --text: #eceaf4; --muted: #a9a4bd;
+    --bg: #141220; --panel: #1c1a29; --line: #2e2a40;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
+header.site { border-bottom: 1px solid var(--line); margin-bottom: 2.5rem;
+  padding-bottom: 1.25rem; }
+header.site a { color: var(--ink); font-weight: 700; text-decoration: none;
+  font-size: 1.15rem; letter-spacing: -0.01em; }
+header.site nav { float: right; font-size: .9rem; }
+header.site nav a { font-weight: 500; margin-left: 1rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 .5rem; }
+h2 { font-size: 1.25rem; margin: 2.5rem 0 .75rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.02rem; margin: 1.75rem 0 .5rem; color: var(--muted); }
+p, li { color: var(--text); }
+a { color: var(--ink); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+ul { padding-left: 1.25rem; }
+li { margin: .4rem 0; }
+code { background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
+  padding: .1em .35em; font-size: .9em; }
+.tablewrap { overflow-x: auto; margin: 1.25rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+th, td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid var(--line);
+  vertical-align: top; }
+th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: .88rem; }
+.card { display: block; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 12px; padding: 1.1rem 1.25rem; margin: .75rem 0;
+  text-decoration: none; }
+.card strong { display: block; color: var(--ink); font-size: 1.05rem; }
+.card span { color: var(--muted); font-size: .92rem; }
+
+.join { text-align: center; padding-top: 1rem; }
+.join h1 { margin-bottom: .75rem; }
+.join p.lead { color: var(--muted); font-size: 1.05rem; margin: 0 auto 2rem;
+  max-width: 30rem; }
+.badges { display: flex; flex-direction: column; gap: .75rem; align-items: center; }
+.badge { display: flex; flex-direction: column; justify-content: center;
+  min-width: 15rem; min-height: 3.5rem; padding: .6rem 1.4rem; border-radius: 12px;
+  background: var(--text); color: var(--bg); text-decoration: none; line-height: 1.25; }
+.badge small { font-size: .75rem; opacity: .8; }
+.badge strong { font-size: 1.1rem; }
+.badge:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (min-width: 40rem) { .badges { flex-direction: row; justify-content: center; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a href="/">Aubloo</a>
+</header>
+<main class="join">
+<h1>You're invited to Aubloo</h1>
+<p class="lead">Aubloo is the app pet owners and pet businesses in India use together -
+bookings, bills and updates in one place.</p>
+<div class="badges">
+  <a class="badge" id="play" href="https://play.google.com/store/apps/details?id=com.aubloo.app"><small>Get it on</small><strong>Google Play</strong></a>
+  <a class="badge" id="ios" href="https://apps.apple.com/app/id6797736046"><small>Download on the</small><strong>App Store</strong></a>
+</div>
+</main>
+<footer>Aubloo · Muktaasha Labs, Pune, India · admin@aubloo.com</footer>
+</div>
+<script>
+(function () {
+  var c = (new URLSearchParams(location.search).get('c') || '')
+    .replace(/[^A-Za-z0-9]/g, '').slice(0, 64);
+  var play = document.getElementById('play');
+  var ios = document.getElementById('ios');
+  if (c) play.href = play.href + '&referrer=' + encodeURIComponent('invite=' + c);
+  var ua = navigator.userAgent || '';
+  var iPadOS = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+  if (/Android/i.test(ua)) location.replace(play.href);
+  else if (/iPhone|iPad|iPod/.test(ua) || iPadOS) location.replace(ios.href);
+})();
+</script>
+</body>
+</html>
